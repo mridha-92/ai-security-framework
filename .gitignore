@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.pytest_cache/
+*.db
+
+# Environment
+.env
+venv/
+.venv/
+
+# Logs & Output
+logs/
+output/
+*.log
+
+# Cache
+cache/*.db
+
+# Models (binaries tracked separately)
+models/pretrained/*.pkl
+models/fine_tuned/*.pkl
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-data/

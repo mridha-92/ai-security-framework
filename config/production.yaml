@@ -1,0 +1,49 @@
+# AI Security Framework - Production Configuration
+scan:
+  max_concurrency: 200
+  timeout: 60
+  retry_attempts: 5
+  retry_delay: 2.0
+
+discovery:
+  endpoint_scanner:
+    javascript_rendering: true
+    max_depth: 5
+
+scanners:
+  rate_limiter:
+    test_attempts: 25
+
+ai:
+  model_loader:
+    enabled: true
+  exploitation_ai:
+    safe_mode: true
+    require_authorization: true
+  training_pipeline:
+    auto_train: true
+
+cache:
+  memory_size: 50000
+  default_ttl: 86400
+  redis:
+    enabled: true
+    host: redis
+    port: 6379
+    db: 0
+
+reporting:
+  formats:
+    - json
+    - markdown
+    - html
+    - pdf
+
+logging:
+  level: INFO
+  file: logs/production.log
+  format: json
+
+monitoring:
+  prometheus: true
+  metrics_port: 9090

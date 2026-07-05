@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./config:/app/config
+      - ./models:/app/models
+      - ./output:/app/output
+      - ./logs:/app/logs
+    depends_on:
+      redis:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      - security-net
+
+  worker:
+    build: .
+    command: python -m src.core.worker
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - WORKER_CONCURRENCY=50
+    volumes:
+      - ./config:/app/config
+      - ./models:/app/models
+    depends_on:
+      - redis
+    restart: unless-stopped
+    networks:
+      - security-net
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    networks:
+      - security-net
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: security_framework
+      POSTGRES_USER: aisf
+      POSTGRES_PASSWORD: aisf_secure_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - security-net
+
+volumes:
+  redis-data:
+  postgres-data:
+
+networks:
+  security-net:
+    driver: bridge

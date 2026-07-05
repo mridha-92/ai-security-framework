@@ -1,0 +1,65 @@
+# Auth Bypass Focus Profile
+scan:
+  profile: auth_bypass
+  max_concurrency: 100
+  timeout: 45
+
+discovery:
+  endpoint_scanner:
+    enabled: true
+    common_paths: true
+    graphql: false
+    swagger: true
+  parameter_analyzer:
+    enabled: true
+    fuzz_parameters: true
+    injection_testing: true
+  flow_mapper:
+    enabled: true
+    classify_flows: true
+    branch_discovery: true
+
+scanners:
+  token_analyzer:
+    enabled: true
+    entropy_threshold: 3.5
+    jwt_analysis: true
+    leak_detection: true
+  rate_limiter:
+    enabled: true
+    test_attempts: 20
+    bypass_testing: true
+  logic_tester:
+    enabled: true
+    test_idor: true
+    test_race_conditions: false
+    test_privilege_escalation: true
+    test_business_logic: true
+  header_injector:
+    enabled: true
+    test_host_header: true
+    test_cors: false
+    security_header_analysis: false
+  session_handler:
+    enabled: true
+    test_fixation: true
+    cookie_analysis: true
+    test_timeout: true
+
+ai:
+  anomaly_detector:
+    enabled: true
+    zscore_threshold: 2.5
+  pattern_recognizer:
+    enabled: true
+    confidence_threshold: 0.4
+  exploitation_ai:
+    enabled: true
+    safe_mode: false
+    require_authorization: true
+
+reporting:
+  formats:
+    - json
+    - markdown
+  include_pocs: true

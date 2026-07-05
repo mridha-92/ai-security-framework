@@ -1,0 +1,89 @@
+# AI Security Framework - Default Configuration
+scan:
+  target: ""
+  profile: default
+  max_concurrency: 50
+  timeout: 30
+  retry_attempts: 3
+  retry_delay: 1.0
+
+discovery:
+  endpoint_scanner:
+    enabled: true
+    common_paths: true
+    graphql: true
+    swagger: true
+    javascript_rendering: false
+    max_depth: 3
+  parameter_analyzer:
+    enabled: true
+    fuzz_parameters: true
+    fuzz_depth: 2
+    injection_testing: true
+  flow_mapper:
+    enabled: true
+    classify_flows: true
+    branch_discovery: true
+
+scanners:
+  token_analyzer:
+    enabled: true
+    entropy_threshold: 3.0
+    jwt_analysis: true
+    leak_detection: true
+  rate_limiter:
+    enabled: true
+    test_attempts: 10
+    bypass_testing: true
+  logic_tester:
+    enabled: true
+    test_idor: true
+    test_race_conditions: true
+    test_privilege_escalation: true
+    test_business_logic: true
+  header_injector:
+    enabled: true
+    test_host_header: true
+    test_cors: true
+    security_header_analysis: true
+  session_handler:
+    enabled: true
+    test_fixation: true
+    cookie_analysis: true
+    test_timeout: true
+
+ai:
+  model_loader:
+    enabled: true
+    models_dir: models
+    fallback_models: true
+  anomaly_detector:
+    enabled: true
+    zscore_threshold: 3.0
+    ml_detection: true
+  pattern_recognizer:
+    enabled: true
+    vulnerability_signing: true
+    confidence_threshold: 0.5
+  exploitation_ai:
+    enabled: true
+    safe_mode: true
+    require_authorization: true
+  training_pipeline:
+    enabled: true
+    collect_data: true
+    auto_train: false
+
+cache:
+  memory_size: 10000
+  disk_cache: true
+  default_ttl: 3600
+  cleanup_interval: 300
+
+reporting:
+  output_dir: output
+  formats:
+    - json
+    - markdown
+  include_pocs: true
+  compliance_mapping: true
