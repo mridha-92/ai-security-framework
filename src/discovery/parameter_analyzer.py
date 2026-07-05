@@ -39,13 +39,11 @@ class ParameterAnalyzer:
         url = endpoint.get("url", "")
         method = endpoint.get("method", "GET")
         logger.debug(f"Analyzing parameters for {url}")
-        tasks = [
-            self._extract_from_url(url),
-            self._extract_from_response(url, method),
-            self._extract_from_schema(endpoint),
-            self._fuzz_parameters(url),
-        ]
-        results = await asyncio.gather(*tasks, return_exceptions=True)
+        results = []
+        results.append(self._extract_from_url(url))
+        results.append(await self._extract_from_response(url, method))
+        results.append(await self._extract_from_schema(endpoint))
+        results.append(await self._fuzz_parameters(url))
         combined: List[Dict[str, Any]] = []
         seen: Set[str] = set()
         for result in results:

@@ -65,7 +65,7 @@ class ScanEngine:
 
                 task.progress = 10.0
                 endpoints = await EndpointScanner().discover(task.target)
-                task.results["endpoints_discovered"] = len(endpoints)
+                task.results["endpoints_discovered"] = endpoints
 
                 task.progress = 25.0
                 for endpoint in endpoints:

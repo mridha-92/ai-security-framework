@@ -98,7 +98,7 @@ class ReportGenerator:
                 for f in self.findings
             ],
             "metrics": {
-                "total_endpoints_tested": len(scan_results.get("endpoints_discovered", [])),
+                "total_endpoints_tested": len(scan_results.get("endpoints_discovered") or []),
                 "total_findings": len(self.findings),
                 "scan_duration_seconds": scan_results.get("duration", 0),
             },
